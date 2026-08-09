@@ -3,9 +3,10 @@
 
 import { TIMELINE } from '../core/timeline.js';
 import { changeScope } from '../core/diff.js';
-import { FLOWS } from '../data/flows.js';
+import { FLOWS } from '../data/content.js';
 import { el, state, flowsAt } from './state.js';
 import { renderTree, renderBefore, subtree } from './tree-view.js';
+import { text } from './copy.js';
 
 function viewEvolve(s){
   const box = el('div');
@@ -35,13 +36,13 @@ function viewCompare(s){
   const prevFlows = s.index ? TIMELINE[s.index - 1].flows : {};
   const prevRoot = prevFlows[state.flow];
   if (!prevRoot) {
-    box.appendChild(el('div','req','A new entry point — nothing to compare it against yet.'));
+    box.appendChild(el('div','req', text('compare.newFlow')));
     box.appendChild(renderTree(s.flows[state.flow], { status:d.status }));
     return box;
   }
   const anchor = changeScope(s, state.flow);
   if (!anchor) {
-    box.appendChild(el('div','req','This flow did not change at this stage. Try the tab marked with changes.'));
+    box.appendChild(el('div','req', text('compare.unchanged')));
     box.appendChild(renderTree(s.flows[state.flow], { status:d.status }));
     return box;
   }
@@ -63,15 +64,15 @@ function viewCompare(s){
 
   const cmp = el('div','cmp');
   const L = el('div'), R = el('div');
-  const lh = el('h4'); lh.appendChild(document.createTextNode('Before — stage ' + (s.index - 1) + ' '));
+  const lh = el('h4'); lh.appendChild(document.createTextNode(text('compare.before', { n: s.index - 1 }) + ' '));
   lh.appendChild(el('em','', TIMELINE[s.index-1].name)); L.appendChild(lh);
-  const rh = el('h4'); rh.appendChild(document.createTextNode('After — stage ' + s.index + ' '));
+  const rh = el('h4'); rh.appendChild(document.createTextNode(text('compare.after', { n: s.index }) + ' '));
   rh.appendChild(el('em','', s.name)); R.appendChild(rh);
   L.appendChild(beforeNode ? renderBefore(beforeNode, removed) : el('div','tree','(new)'));
   R.appendChild(renderTree(afterNode, { status:d.status, moves:d.moves, keyPrefix:'after', foldable:false, notes:false }));
   cmp.appendChild(L); cmp.appendChild(R);
   box.appendChild(cmp);
-  const help = el('div','req','Scoped to the smallest subtree containing every change. Switch to Tree for the whole picture.');
+  const help = el('div','req', text('compare.scoped'));
   box.appendChild(help);
   return box;
 }
@@ -84,7 +85,7 @@ function viewForest(s){
     h.appendChild(el('span','entry', f.id === 'cross' ? '◇ ' : '▸ '));
     h.appendChild(document.createTextNode(f.title));
     g.appendChild(h);
-    g.appendChild(el('p','gsub', f.id === 'cross' ? 'No caller, no return value — and true of every path above.' : f.request));
+    g.appendChild(el('p','gsub', f.id === 'cross' ? text('forest.crossSubtitle') : f.request));
     const d = s.diff[f.id] || {};
     g.appendChild(renderTree(s.flows[f.id], { status:d.status, moves:d.moves, keyPrefix:'forest-' + f.id }));
     box.appendChild(g);

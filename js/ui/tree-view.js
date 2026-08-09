@@ -2,7 +2,7 @@
    a child is drawn under its parent because the parent calls it. */
 
 import { at } from '../core/tree.js';
-import { kindOf } from '../data/meta.js';
+import { kindOf } from '../data/kinds.js';
 import { el, state, render } from './state.js';
 
 function renderTree(root, opts){

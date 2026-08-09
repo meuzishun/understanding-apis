@@ -30,7 +30,7 @@
 .changes .rename .m{color:var(--accent)}
 .changes .remove .m{color:var(--gone)}
 .changes .flow .m{color:var(--accent)}
-.changes b{font-weight:600;color:var(--ink)}
+.changes b,.changes strong{font-weight:600;color:var(--ink)}
 .changes .u{color:var(--ink-3)}
 .kept{
   margin-top:12px;border:1px solid var(--line);border-left:2px solid var(--add);border-radius:4px;

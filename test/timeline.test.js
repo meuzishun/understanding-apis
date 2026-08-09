@@ -4,8 +4,7 @@
 
 import { TIMELINE } from '../js/core/timeline.js';
 import { changeScope } from '../js/core/diff.js';
-import { FLOWS } from '../js/data/flows.js';
-import { META } from '../js/data/meta.js';
+import { FLOWS, META } from '../js/data/content.js';
 
 let failures = 0;
 const check = (ok, msg) => { if (!ok) { failures++; console.error('FAIL  ' + msg); } };

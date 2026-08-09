@@ -5,8 +5,14 @@
   "type": "module",
   "description": "Growing a REST API — an architecture evolved one call at a time",
   "scripts": {
+    "content": "node tools/content.js",
+    "prestart": "npm run content",
     "start": "python3 -m http.server 8080",
-    "build": "node build.js",
-    "test": "node test/timeline.test.js"
+    "pretest": "npm run content",
+    "test": "node test/timeline.test.js",
+    "prebuild": "npm run content",
+    "build": "node build.js && node tools/review.js",
+    "prereview": "npm run content",
+    "review": "node tools/review.js"
   }
 }

@@ -3,6 +3,7 @@
 import { TIMELINE } from '../core/timeline.js';
 import { $, el, state, stage, flowsAt, render } from './state.js';
 import { go } from './nav.js';
+import { text } from './copy.js';
 
 /* Bring the active stage into view by scrolling the rail and nothing else.
    scrollIntoView walks up to the document, which drags the masthead off
@@ -22,7 +23,7 @@ function keepInView(box, item){
 function renderRail(){
   const rail = $('#rail');
   rail.textContent = '';
-  rail.appendChild(el('div','rail-h','Stages'));
+  rail.appendChild(el('div','rail-h', text('rail.heading')));
   const maxNodes = Math.max(...TIMELINE.map(s => s.metrics.nodes));
   TIMELINE.forEach(s => {
     const b = el('button','stg' + (s.index < state.i ? ' done' : s.index > state.i ? ' future' : ''));
@@ -44,7 +45,7 @@ function renderRail(){
 function renderStats(){
   const m = stage().metrics, prev = state.i ? TIMELINE[state.i-1].metrics : { nodes:0, depth:0, entries:0 };
   const host = $('#stats'); host.textContent = '';
-  [['nodes', m.nodes, m.nodes > prev.nodes],['max depth', m.depth, m.depth > prev.depth],['entry points', m.entries, m.entries > prev.entries]]
+  [[text('stats.nodes'), m.nodes, m.nodes > prev.nodes],[text('stats.depth'), m.depth, m.depth > prev.depth],[text('stats.entries'), m.entries, m.entries > prev.entries]]
     .forEach(([label, v, up]) => {
       const d = el('div','stat' + (up ? ' up' : ''));
       d.appendChild(el('b','', String(v)));
@@ -63,7 +64,7 @@ function renderFlowTabs(){
     b.appendChild(document.createTextNode(f.tab));
     const d = s.diff[f.id];
     const touched = d && (d.isNew || d.changes.length);
-    if (touched && s.index > 0) b.appendChild(el('span','new', d.isNew ? 'new' : 'changed'));
+    if (touched && s.index > 0) b.appendChild(el('span','new', d.isNew ? text('tab.new') : text('tab.changed')));
     b.onclick = () => { state.flow = f.id; state.sel = null; state.animate = false; render(); };
     host.appendChild(b);
   });

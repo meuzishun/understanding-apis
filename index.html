@@ -18,8 +18,8 @@
 
 <div class="mast">
   <div>
-    <h1>Growing a REST API <span class="dim">— an architecture evolved one call at a time</span></h1>
-    <p>Every stage redraws the whole call tree. Indentation means <em>calls</em>; siblings mean <em>separate responsibilities of the same parent</em>. Watch things move down, not just appear.</p>
+    <h1><span data-copy="masthead.title">Growing a REST API</span> <span class="dim" data-copy="masthead.subtitle">— an architecture evolved one call at a time</span></h1>
+    <p data-copy="masthead.lede">Every stage redraws the whole call tree. Indentation means <em>calls</em>; siblings mean <em>separate responsibilities of the same parent</em>. Watch things move down, not just appear.</p>
   </div>
   <div class="grow"></div>
   <div class="stats" id="stats"></div>
@@ -31,14 +31,14 @@
   <main class="canvas">
     <div class="bar-top">
       <div class="seg" role="group" aria-label="View">
-        <button data-view="evolve" aria-pressed="true">Tree</button>
-        <button data-view="compare" aria-pressed="false">Before / after</button>
-        <button data-view="forest" aria-pressed="false">Forest</button>
+        <button data-view="evolve" aria-pressed="true" data-copy="view.tree">Tree</button>
+        <button data-view="compare" aria-pressed="false" data-copy="view.compare">Before / after</button>
+        <button data-view="forest" aria-pressed="false" data-copy="view.forest">Forest</button>
       </div>
-      <button class="toggle" id="dimBtn" aria-pressed="false">Focus changes</button>
+      <button class="toggle" id="dimBtn" aria-pressed="false" data-copy="toolbar.focus">Focus changes</button>
       <div class="spacer"></div>
-      <button class="navbtn" id="prevBtn">← Back</button>
-      <button class="navbtn primary" id="nextBtn">Next stage →</button>
+      <button class="navbtn" id="prevBtn" data-copy="toolbar.back">← Back</button>
+      <button class="navbtn primary" id="nextBtn" data-copy="toolbar.next">Next stage →</button>
     </div>
     <div class="flows" id="flows" role="tablist" aria-label="Entry points"></div>
     <div class="plot" id="plot"></div>

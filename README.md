@@ -12,17 +12,40 @@ show.
 ## Running it
 
 ```sh
-npm start          # python3 -m http.server 8080 — ES modules need a server
+npm start          # compiles content, serves at localhost:8080
 npm test           # resolves all 14 stages and checks the invariants
-npm run build      # folds everything into dist/index.html, one self-contained file
+npm run build      # dist/index.html (the site) + dist/review.html (the content)
 ```
 
 `dist/index.html` is the shipping form: CSS inlined, JS bundled to a single IIFE,
 no external requests at all. It opens straight from the filesystem.
 
+## Editing the content
+
+**All prose, node notes, call trees and interface copy live in `content/` as
+Markdown.** See [content/README.md](content/README.md) — that is the file to hand
+to anyone reviewing or rewriting the material. `npm run content` compiles it into
+`js/data/content.js`, which is generated and not committed.
+
+`dist/review.html` is the review copy: every word the site can say, in reading
+order, with a stable address beside each block (`repository.p2`,
+`note.queryDatabase()`, `caching.tree.single`). Addresses are built from stage
+slugs rather than numbers, so reordering or inserting a stage never invalidates
+feedback already given.
+
 ## Layout
 
 ```
+content/              the source of truth for everything the site says
+  stages/NN-slug.md     one file per stage: prose, trees, code snippet
+  notes.md              what each node is, keyed by label
+  flows.md              the entry points
+  ui.md                 buttons, headings, captions
+tools/
+  ascii.js              call tree ⇄ the drawing of it
+  inline.js             inline markdown ⇄ the three tags the prose uses
+  content.js            content/*.md → js/data/content.js, with validation
+  review.js             content → dist/review.html
 index.html            markup only — the page shell
 styles/               one file per region of that shell
   tokens.css            palette, both themes, base elements
@@ -35,15 +58,15 @@ styles/               one file per region of that shell
   responsive.css        the two breakpoints
 js/
   core/               things that know nothing about the DOM
-    tree.js             tree algebra: T, dup, at, into, relabel
+    tree.js             node lookup and renaming
     diff.js             structural diff, and the scope of a change
     timeline.js         stage inheritance, diffing, metrics → TIMELINE
-  data/               the content
-    flows.js            the entry points
-    meta.js             what each node is and why it exists, keyed by label
-    stages.js           the fourteen stages
+  data/
+    content.js          GENERATED from content/
+    kinds.js            node classification vocabulary
   ui/                 things that only know about the DOM
     state.js            view state, DOM helpers, the render indirection
+    copy.js             every interface string, from content/ui.md
     tree-view.js        draws one call tree
     views.js            tree / before-after / forest
     inspector.js        the node panel
@@ -51,31 +74,36 @@ js/
     chrome.js           rail, counters, flow tabs
     nav.js              stage navigation and deep links
   app.js              wiring, the render pass, key bindings
-test/timeline.test.js  smoke test over core + data
+test/timeline.test.js  smoke test over the compiled content
 build.js               the bundler
 ```
 
-## How the content is written
+## How a stage works
 
-A stage names only what it changes. `data/stages.js` entries carry a `trees`
-function that receives the previous stage's trees and returns the ones that
-differ — the same edit the refactor itself would make:
+A stage declares only the entry points it changes; the rest carry forward. Its
+trees are drawings, parsed back into `{ label, children }` at build time:
 
-```js
-trees: (p) => {
-  const single = dup(p.single);
-  at(single, 'userRepository.findById()').children = [
-    T('CachedUserRepository.findById()',
-      T('cache.get()', T('Redis')),
-      T('onCacheMiss()', T('PostgresUserRepository.findById()', T('queryDatabase()'))))];
-  return { single };
-}
+```
+## Tree: single
+
+GET /users/:id
+└── userController.getUser()
+    ├── parseRequest()
+    ├── userService.getUser()
+    │   └── userRepository.findById()
+    │       └── CachedUserRepository.findById()
+    │           ├── cache.get()
+    │           │   └── Redis
+    │           └── onCacheMiss()
+    │               └── PostgresUserRepository.findById()
+    └── returnResponse()
 ```
 
-Flows the stage does not mention are inherited untouched. Because the cache was
-*slotted in* rather than described, the diff can report that
+Because the tree is *declared* rather than derived from the previous stage, no
+stage depends on another's shape and stages can be reordered freely. The diff
+engine compares consecutive resolved trees, so it still reports that
 `PostgresUserRepository.findById()` moved from `userRepository.findById()` to
-`onCacheMiss()` — which is the lesson.
+`onCacheMiss()` — which is the lesson that stage exists to teach.
 
 Nodes are bare `{ label, children }`. Everything a node *means* lives in
-`data/meta.js` under the same label, so a tree stays a tree.
+`content/notes.md` under the same label, so a tree stays a tree.

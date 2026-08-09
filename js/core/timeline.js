@@ -3,21 +3,18 @@
 
 import { relabel } from './tree.js';
 import { indexTree, diffFlow } from './diff.js';
-import { STAGES } from '../data/stages.js';
-import { FLOWS } from '../data/flows.js';
+import { STAGES, FLOWS } from '../data/content.js';
 
-/* Resolve inheritance: every stage gets a full flow map */
+/* Resolve inheritance: a stage declares only the trees it changes, and
+   carries the rest forward untouched. Renames apply to every flow,
+   including the inherited ones. */
 function resolveStages(){
   const out = []; let prev = {};
   STAGES.forEach((s, i) => {
-    let changed;
-    try {
-      changed = typeof s.trees === 'function' ? s.trees(prev) : s.trees;
-    } catch (e) { throw new Error('stage ' + i + ' (' + s.name + '): ' + e.message); }
     const flows = Object.assign({}, prev);
-    for (const k in changed) flows[k] = changed[k];
+    for (const k in s.trees) flows[k] = s.trees[k];
     if (s.renames) for (const k in flows) flows[k] = relabel(flows[k], s.renames);
-    out.push(Object.assign({}, s, { index:i, flows, changedFlows:Object.keys(changed) }));
+    out.push(Object.assign({}, s, { index:i, flows, changedFlows:Object.keys(s.trees) }));
     prev = flows;
   });
   return out;

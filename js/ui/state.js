@@ -3,7 +3,7 @@
    importing app.js, which would make the graph circular. */
 
 import { TIMELINE } from '../core/timeline.js';
-import { FLOWS } from '../data/flows.js';
+import { FLOWS } from '../data/content.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };

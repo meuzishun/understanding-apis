@@ -1,9 +1,8 @@
-/* Tree algebra. A node is { label, children[] } and nothing else —
-   everything a node "is" lives in data/meta.js, keyed by label. */
+/* A node is { label, children[] } and nothing else — everything a node
+   "is" lives in the notes, keyed by label. Trees are built by the
+   content compiler from the drawings in content/stages/*.md, so the
+   only operations left at runtime are lookup and renaming. */
 
-/* tree constructor: T(label, ...children) */
-const T = (label, ...kids) => ({ label, children: kids.flat().filter(Boolean) });
-const dup = n => ({ label: n.label, children: n.children.map(dup) });
 function at(root, label){
   const stack = [root];
   while(stack.length){
@@ -13,10 +12,9 @@ function at(root, label){
   }
   throw new Error('node not found: ' + label);
 }
-/* insert `nodes` into parent's children at index i */
-const into = (parent, i, ...nodes) => { parent.children.splice(i, 0, ...nodes); return parent; };
+
 /* a rename is a real tree operation; the diff reads it from the same map */
 const relabel = (n, map) => ({ label: map[n.label] !== undefined ? map[n.label] : n.label,
                                children: n.children.map(c => relabel(c, map)) });
 
-export { T, dup, at, into, relabel };
+export { at, relabel };

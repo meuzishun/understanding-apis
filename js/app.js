@@ -8,6 +8,7 @@ import { renderLesson } from './ui/lesson.js';
 import { renderInspector } from './ui/inspector.js';
 import { viewEvolve, viewCompare, viewForest } from './ui/views.js';
 import { go, readHash, writeHash } from './ui/nav.js';
+import { copy, text } from './ui/copy.js';
 
 function render(){
   const s = stage();
@@ -18,13 +19,17 @@ function render(){
   $('#dimBtn').setAttribute('aria-pressed', state.dim ? 'true' : 'false');
   $('#prevBtn').disabled = state.i === 0;
   $('#nextBtn').disabled = state.i === TIMELINE.length - 1;
-  $('#nextBtn').textContent = state.i === TIMELINE.length - 1 ? 'End of the line' : 'Next stage →';
+  $('#nextBtn').textContent = state.i === TIMELINE.length - 1 ? text('toolbar.end') : text('toolbar.next');
   const plot = $('#plot'); plot.textContent = '';
   plot.appendChild(state.view === 'forest' ? viewForest(s) : state.view === 'compare' ? viewCompare(s) : viewEvolve(s));
   state.animate = false;
   writeHash();
 }
 setRenderer(render);
+
+/* The markup ships with readable defaults so the page is never blank;
+   this replaces them with whatever content/ui.md currently says. */
+document.querySelectorAll('[data-copy]').forEach(n => { n.innerHTML = copy(n.dataset.copy); });
 
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { state.view = b.dataset.view; state.animate = false; render(); });
 $('#dimBtn').onclick = () => { state.dim = !state.dim; state.animate = false; render(); };

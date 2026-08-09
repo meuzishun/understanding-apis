@@ -1,2 +1,5 @@
 dist/
 node_modules/
+
+# compiled from content/ — run `npm run content`
+js/data/content.js
