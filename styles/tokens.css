@@ -1,0 +1,93 @@
+/* ─────────────────────────────────────────────────────────────
+   Tokens — light is the base; dark redefines tokens only.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --ground:#E9EBEF;
+  --panel:#FFFFFF;
+  --panel-2:#F2F4F8;
+  --panel-3:#E4E7ED;
+  --ink:#141922;
+  --ink-2:#4A5462;
+  --ink-3:#7C8797;
+  --line:#D2D7E0;
+  --line-2:#E3E7ED;
+  --guide:#BFC7D3;
+  --accent:#2438B8;
+  --accent-2:#4C5FD8;
+  --accent-soft:#E2E6FA;
+  --add:#0B6E4F;
+  --add-soft:#DBEFE6;
+  --add-line:#8FCDB4;
+  --move:#8A4A06;
+  --move-soft:#F8E9D4;
+  --move-line:#DFB682;
+  --gone:#A32020;
+  --gone-soft:#F7E2E2;
+  --shadow:0 1px 2px rgba(20,25,34,.06), 0 8px 24px -14px rgba(20,25,34,.28);
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","IBM Plex Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+  --serif:Charter,"Bitstream Charter","Iowan Old Style","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1116;
+    --panel:#151A21;
+    --panel-2:#1A2029;
+    --panel-3:#222A35;
+    --ink:#E7EBF1;
+    --ink-2:#A7B1BF;
+    --ink-3:#6E798A;
+    --line:#28303B;
+    --line-2:#1E2530;
+    --guide:#38414F;
+    --accent:#93A2FF;
+    --accent-2:#B0BBFF;
+    --accent-soft:#1D2540;
+    --add:#5FD3A2;
+    --add-soft:#0F2921;
+    --add-line:#2A5F4B;
+    --move:#F2B468;
+    --move-soft:#2C2114;
+    --move-line:#6B4E28;
+    --gone:#FF9090;
+    --gone-soft:#331B1B;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1116;
+  --panel:#151A21;
+  --panel-2:#1A2029;
+  --panel-3:#222A35;
+  --ink:#E7EBF1;
+  --ink-2:#A7B1BF;
+  --ink-3:#6E798A;
+  --line:#28303B;
+  --line-2:#1E2530;
+  --guide:#38414F;
+  --accent:#93A2FF;
+  --accent-2:#B0BBFF;
+  --accent-soft:#1D2540;
+  --add:#5FD3A2;
+  --add-soft:#0F2921;
+  --add-line:#2A5F4B;
+  --move:#F2B468;
+  --move-soft:#2C2114;
+  --move-line:#6B4E28;
+  --gone:#FF9090;
+  --gone-soft:#331B1B;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -16px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+

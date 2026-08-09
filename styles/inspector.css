@@ -1,0 +1,14 @@
+/* ── Inspector ──────────────────────────────────────────────── */
+.insp{
+  border-top:1px solid var(--line);background:var(--panel);padding:12px 20px 14px;
+  display:flex;gap:16px;align-items:flex-start;min-height:74px;
+}
+.insp .chip{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--ink-3);flex:none;margin-top:2px;
+}
+.insp .body{min-width:0}
+.insp .lbl{font-family:var(--mono);font-size:13px;color:var(--ink);margin-bottom:3px}
+.insp .txt{font-family:var(--serif);font-size:13.5px;color:var(--ink-2);line-height:1.5;max-width:78ch}
+.insp .hint{font-family:var(--serif);font-size:13.5px;color:var(--ink-3);font-style:italic}
+

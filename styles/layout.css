@@ -1,0 +1,29 @@
+/* ── Masthead ───────────────────────────────────────────────── */
+.mast{
+  display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;
+  padding:18px 24px 14px;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+}
+.mast h1{
+  margin:0;font-family:var(--mono);font-size:16px;font-weight:600;
+  letter-spacing:-.01em;
+}
+.mast h1 .dim{color:var(--ink-3);font-weight:400}
+.mast p{margin:3px 0 0;font-family:var(--serif);font-size:14px;color:var(--ink-2);max-width:62ch}
+.mast .grow{flex:1 1 120px}
+.stats{display:flex;gap:0;align-items:stretch;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.stat{padding:6px 14px 7px;background:var(--panel-2);border-right:1px solid var(--line);min-width:74px}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-family:var(--mono);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{display:block;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+.stat.up b{color:var(--add)}
+
+/* ── Shell ──────────────────────────────────────────────────── */
+.shell{
+  display:grid;
+  grid-template-columns:246px minmax(0,1fr) 392px;
+  align-items:stretch;
+  min-height:calc(100vh - 78px);
+}
+

@@ -1,0 +1,12 @@
+{
+  "name": "understanding-apis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Growing a REST API — an architecture evolved one call at a time",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "build": "node build.js",
+    "test": "node test/timeline.test.js"
+  }
+}

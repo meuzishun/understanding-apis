@@ -1,0 +1,63 @@
+/* ── Tree ───────────────────────────────────────────────────── */
+.tree{font-family:var(--mono);font-size:13px;line-height:1.85;min-width:max-content}
+.row{display:flex;align-items:baseline;white-space:pre}
+.tw{color:var(--guide);user-select:none;flex:none}
+.nd{
+  padding:1px 7px 2px;border-radius:3px;border:1px solid transparent;
+  color:var(--ink-2);text-align:left;white-space:pre;line-height:1.5;
+  transition:background .12s ease,color .12s ease;
+}
+.nd:hover{background:var(--panel-3);color:var(--ink)}
+.nd[data-sel="1"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+/* kind treatments */
+.k-entry{color:var(--ink);font-weight:600}
+.k-mw{color:var(--ink-2)}
+.k-ctl,.k-svc,.k-repo,.k-domain,.k-io,.k-tx,.k-worker{color:var(--ink-2)}
+.k-svc,.k-tx{color:var(--ink)}
+.k-infra{color:var(--ink-3);font-style:italic}
+.k-obs{color:var(--ink-3);border-bottom:1px dashed var(--guide);border-radius:0}
+.k-data{color:var(--ink-3);font-size:12px}
+/* diff states */
+.s-added{background:var(--add-soft);border-color:var(--add-line);color:var(--add);font-style:normal}
+.s-moved{background:var(--move-soft);border-color:var(--move-line);color:var(--move);font-style:normal}
+.s-renamed{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-style:normal}
+.s-removed{background:var(--gone-soft);border-color:var(--gone);color:var(--gone);text-decoration:line-through}
+.grew::after{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:2px;opacity:.7}
+.dimmed .nd:not(.s-added):not(.s-moved):not(.s-renamed):not(.grew){opacity:.3}
+.dimmed .tw{opacity:.45}
+.caret{
+  color:var(--guide);padding:0 4px;font-size:11px;flex:none;line-height:1;opacity:.5;
+}
+.caret:hover{color:var(--accent);opacity:1}
+.row:hover .caret{opacity:1}
+.fold{color:var(--ink-3);font-size:11px;margin-left:6px;font-style:italic}
+.note-tag{
+  font-family:var(--sans);font-size:10.5px;color:var(--move);margin-left:9px;white-space:nowrap;opacity:.9;
+}
+@media (prefers-reduced-motion:no-preference){
+  .anim .s-added,.anim .s-moved,.anim .s-renamed{animation:pop .42s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*36ms)}
+  @keyframes pop{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+}
+
+/* ── Compare view ───────────────────────────────────────────── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel)}
+.cmp>div{padding:16px 18px 20px;min-width:0;overflow-x:auto}
+.cmp>div:first-child{border-right:1px solid var(--line);background:var(--panel-2)}
+.cmp h4{
+  margin:0 0 12px;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;
+}
+.cmp h4 em{font-style:normal;color:var(--ink-3);font-family:var(--mono);letter-spacing:0;text-transform:none;font-size:11px}
+
+/* ── Forest ─────────────────────────────────────────────────── */
+.forest{display:flex;flex-direction:column;gap:16px}
+.grove{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:14px 18px 18px;overflow-x:auto}
+.grove.cross{border-style:dashed;background:var(--panel-2)}
+.grove h3{
+  margin:0 0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;
+}
+.grove h3 .entry{color:var(--accent)}
+.grove p.gsub{margin:0 0 12px;font-family:var(--serif);font-size:13px;color:var(--ink-2)}
+.grove .tree{font-size:12.5px;line-height:1.7}
+
